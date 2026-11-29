@@ -8,8 +8,6 @@ permalink: /about/
 
 Nico, a junior employee at a Singapore "AI transformation" consultancy that sells workshops, roadmaps and grant decks instead of actual work, survives endless pivots with Biscuit, the office cat, and Moxie, a cat only Nico can hear.
 
-New strips every **Tuesday** and **Friday**, and a longer one on **Sunday**.
-
 ## The cast
 
 - **Nico** — a junior employee who would like to do some real work.
