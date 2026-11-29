@@ -1,0 +1,22 @@
+{% comment %}
+  Footer below a strip: number, date, quote attribution, sources, fixed footer line. Extras show "Extra" instead of a number.
+{% endcomment %}
+<footer class="strip-footer">
+  <p class="meta">
+    {% if page.number and page.number != "" %}#{{ page.number }}{% else %}Extra{% endif %}
+    · {{ page.date | date: "%a %-d %b %Y" }}
+  </p>
+
+  {% if page.quote_id and page.quote_id != "" %}
+    {% assign q = site.data.quotes | where: "id", page.quote_id | first %}
+    {% if q %}
+      <p class="quote-credit">Quote: {{ q.author }}, <em>{{ q.work }}</em> ({{ q.year }}){% if q.translator and q.translator != "" %}, tr. {{ q.translator }}{% endif %}. <a href="{{ '/quotes/' | relative_url }}#{{ q.id }}">Full attribution</a></p>
+    {% endif %}
+  {% endif %}
+
+  {% for s in page.sources %}
+    <p class="source">Source: {{ s }}</p>
+  {% endfor %}
+
+  <p class="small">FluffPivot Consulting is fictional. No transformations were performed. {{ site.credit }}.</p>
+</footer>

@@ -1,0 +1,39 @@
+# FluffPivot Consulting — site settings
+# Never put a personal name, email or private note in this file.
+
+title: FluffPivot Consulting
+credit: Comics by FC
+rights: "© 2026 Comics by FC. All rights reserved."
+description: >-
+  Nico, a junior employee at a Singapore "AI transformation" consultancy that
+  sells workshops, roadmaps and grant decks instead of actual work, survives
+  endless pivots with Biscuit, the office cat, and Moxie, a cat only Nico can hear.
+
+url: ""
+baseurl: "/fluffpivot"
+
+# Strip dates are Singapore dates.
+timezone: Asia/Singapore
+
+# Safety net: a strip dated in the future is NOT built.
+# It appears at the first upload on or after its date.
+future: false
+
+markdown: kramdown
+
+collections:
+  strips:            # numbered strips: _strips/0001.md -> /strip/0001/
+    output: true
+    permalink: /strip/:name/
+  extras:            # unnumbered extras and buffer gags: _extras/pop.md -> /extra/pop/
+    output: true
+    permalink: /extra/:name/
+
+defaults:
+  - scope: { path: "", type: strips }
+    values: { layout: strip }
+  - scope: { path: "", type: extras }
+    values: { layout: strip }
+
+exclude:
+  - README.md

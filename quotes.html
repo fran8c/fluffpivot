@@ -1,0 +1,35 @@
+---
+layout: default
+title: Quote Index
+permalink: /quotes/
+---
+{% comment %}
+  Reads _data/quotes.yml. Shows the source and link only.
+  Who checked a quote, and when, is never shown or stored here.
+  A quote appears only once a strip that uses it is live.
+{% endcomment %}
+<h1>Quote Index</h1>
+<p>Every real quote used in the comic, with where it comes from.</p>
+
+{% assign all = site.strips | concat: site.extras %}
+{% assign shown = 0 %}
+{% for q in site.data.quotes %}
+  {% assign live = "" %}
+  {% for n in q.used_in %}
+    {% assign s = all | where: "number", n | first %}
+    {% if s %}{% capture live %}{{ live }}<a href="{{ s.url | relative_url }}">{{ s.title }}</a>, {% endcapture %}{% endif %}
+  {% endfor %}
+  {% if live != "" %}
+  {% assign shown = shown | plus: 1 %}
+  <section class="quote" id="{{ q.id }}">
+    <blockquote>"{{ q.text }}"</blockquote>
+    <p class="attrib">{{ q.author }}, <em>{{ q.work }}</em>{% if q.year %} ({{ q.year }}){% endif %}{% if q.translator and q.translator != "" %}, translated by {{ q.translator }}{% endif %}{% if q.edition and q.edition != "" %}, {{ q.edition }}{% endif %}</p>
+    {% if q.note and q.note != "" %}<p class="small">{{ q.note }}</p>{% endif %}
+    <p class="small">Source: {% if q.verified_link and q.verified_link != "" %}<a href="{{ q.verified_link }}">{{ q.verified_source }}</a>{% else %}{{ q.verified_source }}{% endif %}</p>
+    <p class="small">Used in: {{ live | strip | remove_last: "," }}</p>
+  </section>
+  {% endif %}
+{% endfor %}
+{% if shown == 0 %}
+  <p class="empty">No quotes yet.</p>
+{% endif %}

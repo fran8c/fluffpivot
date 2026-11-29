@@ -1,0 +1,36 @@
+{% comment %}
+  Theme-song button. Silent until the reader taps it (browsers block sound
+  until then). Loops quietly. Remembers on/off and where it was, so it
+  carries on from page to page where the browser allows.
+{% endcomment %}
+<button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" title="Play the theme song">♪ <span>Theme</span></button>
+<audio id="theme-audio" src="{{ '/assets/audio/theme-v2.mp3' | relative_url }}" loop preload="none"></audio>
+<script>
+  (function () {
+    var btn = document.getElementById('theme-btn');
+    var au = document.getElementById('theme-audio');
+    var label = btn.querySelector('span');
+    au.volume = 0.35;
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function show(on, waiting) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      label.textContent = on ? 'Pause' : (waiting ? 'Tap to resume' : 'Theme');
+      btn.title = on ? 'Pause the theme song' : 'Play the theme song';
+    }
+    function play() {
+      var t = parseFloat(get('fp-theme-time'));
+      if (!isNaN(t) && au.currentTime === 0) { try { au.currentTime = t; } catch (e) {} }
+      return au.play().then(function () { show(true); set('fp-theme', 'on'); });
+    }
+    btn.addEventListener('click', function () {
+      if (au.paused) { play().catch(function () { show(false); }); }
+      else { au.pause(); show(false); set('fp-theme', 'off'); }
+    });
+    window.addEventListener('pagehide', function () { set('fp-theme-time', String(au.currentTime || 0)); });
+    if (get('fp-theme') === 'on') {
+      au.preload = 'auto';
+      play().catch(function () { show(false, true); });
+    }
+  })();
+</script>

@@ -1,0 +1,17 @@
+{% comment %}
+  The strip's artwork. Pass the strip as include.s
+  - If it lists `panels`, show each panel full width, top to bottom
+    (Sundays; easy to read on a phone). Each panel's alt text comes from
+    `panel_alt`, in the same order.
+  - Otherwise show the single `image` (the weekday 2×2).
+{% endcomment %}
+{% assign s = include.s %}
+{% if s.panels and s.panels.size > 0 %}
+<div class="panels">
+  {% for p in s.panels %}
+  <img class="panel" src="{{ p | relative_url }}" alt="{{ s.panel_alt[forloop.index0] | default: s.alt | escape }}" width="1080" height="1350"{% unless forloop.first %} loading="lazy"{% endunless %}>
+  {% endfor %}
+</div>
+{% else %}
+<img class="strip-image" src="{{ s.image | relative_url }}" alt="{{ s.alt | escape }}" width="1080" height="1350">
+{% endif %}

@@ -1,0 +1,24 @@
+---
+layout: default
+title: FluffPivot Consulting
+---
+{% assign all = site.strips | concat: site.extras | sort: "date" %}
+{% assign latest = all | last %}
+
+{% if latest %}
+<article class="strip">
+  <header class="strip-head">
+    <p class="kicker">Latest</p>
+    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
+    {% if latest.arc and latest.arc != "" %}<p class="arc-line">{{ latest.arc }}, part {{ latest.part }}</p>{% endif %}
+    {% if latest.tagline and latest.tagline != "" %}<p class="tagline">{{ latest.tagline }}</p>{% endif %}
+  </header>
+  {% include strip-art.html s=latest %}
+  {% include joke-box.html s=latest %}
+  <p class="meta">{% if latest.number and latest.number != "" %}#{{ latest.number }}{% else %}Extra{% endif %} · {{ latest.date | date: "%a %-d %b %Y" }} · <a href="{{ '/archive/' | relative_url }}">All strips</a></p>
+</article>
+{% else %}
+<p class="empty">The first strip arrives soon.</p>
+{% endif %}
+
+<p class="schedule">New strips every Tuesday and Friday, and a longer one on Sunday.</p>
