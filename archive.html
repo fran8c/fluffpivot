@@ -4,50 +4,34 @@ title: Archive
 permalink: /archive/
 ---
 {% assign all = site.strips | concat: site.extras | sort: "date" | reverse %}
-<h1>Archive</h1>
+<main class="wrap">
+  <h1 class="page-title">Archive</h1>
+  <p class="section-sub">Every strip released so far, newest first.</p>
 
-<div class="filters" id="filters">
-  <label>Character
-    <select id="f-char">
-      <option value="">Everyone</option>
-      <option value="nico">Nico</option>
-      <option value="biscuit">Biscuit</option>
-      <option value="moxie">Moxie</option>
-      <option value="pip">Pip</option>
-      <option value="tess">Tess</option>
-      <option value="intern">The Intern</option>
-    </select>
-  </label>
-  <label>Story
-    <select id="f-arc">
-      <option value="">All</option>
-      {% assign arcs = all | map: "arc" | compact | uniq %}
-      {% for a in arcs %}{% if a != "" %}<option value="{{ a | slugify }}">{{ a }}</option>{% endif %}{% endfor %}
-      <option value="standalone">Standalones</option>
-    </select>
-  </label>
-</div>
+  <p class="filter-label">Who is in it</p>
+  <div class="chips" data-group="who">
+    <button type="button" class="chip" data-value="" aria-pressed="true">All</button>
+    {% for c in site.data.characters %}<button type="button" class="chip" data-value="{{ c.slug }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
+  </div>
 
-<div class="grid" id="grid">
-  {% for s in all %}{% include strip-card.html s=s %}{% endfor %}
-</div>
-<p class="empty" id="none" hidden>No strips match.</p>
-{% if all.size == 0 %}<p class="empty">New strips appear here when they are released.</p>{% endif %}
+  <p class="filter-label">Story</p>
+  <div class="chips" data-group="kind">
+    <button type="button" class="chip" data-value="" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-value="standalone" aria-pressed="false">Standalone</button>
+    <button type="button" class="chip" data-value="extra" aria-pressed="false">Extras</button>
+    <button type="button" class="chip" data-value="arc" aria-pressed="false">Story arcs</button>
+  </div>
 
-<script>
-  (function () {
-    var c = document.getElementById('f-char'), a = document.getElementById('f-arc');
-    var cards = document.querySelectorAll('#grid .card'), none = document.getElementById('none');
-    function run() {
-      var shown = 0;
-      cards.forEach(function (el) {
-        var okC = !c.value || (' ' + el.dataset.characters + ' ').indexOf(' ' + c.value + ' ') > -1;
-        var okA = !a.value || el.dataset.arc === a.value;
-        el.hidden = !(okC && okA);
-        if (!el.hidden) shown++;
-      });
-      none.hidden = shown > 0 || cards.length === 0;
-    }
-    c.addEventListener('change', run); a.addEventListener('change', run);
-  })();
-</script>
+  <div class="archive-bar">
+    <p id="count">{{ all.size }} strip{% if all.size != 1 %}s{% endif %}</p>
+    <div class="sort" role="group" aria-label="Sort order">
+      <button type="button" id="sort-new" aria-pressed="true">Newest first</button>
+      <button type="button" id="sort-old" aria-pressed="false">Oldest first</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+    {% for s in all %}{% include strip-card.html s=s %}{% endfor %}
+  </div>
+  <p class="empty" id="none"{% if all.size > 0 %} hidden{% endif %}>{% if all.size == 0 %}New strips appear here when they are released.{% else %}No strips match.{% endif %}</p>
+</main>

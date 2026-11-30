@@ -1,0 +1,60 @@
+- slug: nico
+  name: Nico
+  role: Associate Consultant
+  blurb: 'Would like to do some real work. Says "Love that." instead.'
+  badge: Always aligned
+  kpi: '“Love that.” said'
+  kpi_value: "1,204"
+  img: nico.webp
+  alt: "Nico: messy dark hair, round glasses, blue checked shirt, canvas tote over his shoulder."
+  link: Strips with Nico
+- slug: tess
+  name: Tess
+  role: Associate Consultant
+  blurb: "Deadpan, competent, tired. The mug is doing a lot of the work."
+  badge: Mug-verified
+  kpi: Meetings survived
+  kpi_value: "412"
+  img: tess.webp
+  alt: "Tess: messy bun with a pencil through it, olive overshirt, holding a mug, deadpan."
+  link: Strips with Tess
+- slug: biscuit
+  name: Biscuit
+  role: Office Cat (title pending)
+  blurb: "Never speaks. Sleeps through every meeting. Somehow the most promoted one here."
+  badge: Top performer
+  kpi: Printer occupancy
+  kpi_value: "100%"
+  img: biscuit.webp
+  alt: "Biscuit: a round cream cat with a dark-brown face, ragged ear and smug half-closed eyes."
+  link: Strips with Biscuit
+- slug: pip
+  name: Pip
+  role: Founder, CEO and Chief Unlock Officer
+  blurb: "Cheerful, tireless, and one pivot ahead of everyone, including himself."
+  badge: Visionary (self)
+  kpi: Unlocks this quarter
+  kpi_value: "312"
+  img: pip.webp
+  alt: "Pip: glossy swept-back hair, navy puffer vest, huge grin, arms wide open."
+  link: Strips with Pip
+- slug: moxie
+  name: Moxie
+  role: A cat only Nico can hear
+  blurb: "That's all we're saying."
+  badge: Unconfirmed
+  kpi: Answers given
+  kpi_value: "0"
+  img: moxie.webp
+  alt: "Moxie: the same round cat, coloured violet."
+  link: Strips with Moxie
+- slug: intern
+  name: The Intern
+  role: Intern, Season 1
+  blurb: "Earnest. Lanyard always on. Taking notes on everything, including this."
+  badge: Lanyard verified
+  kpi: Notes taken
+  kpi_value: "3,000+"
+  img: intern.webp
+  alt: "The Intern: neat dark hair, light-blue shirt, green lanyard, notebook clutched to his chest."
+  link: Strips with the Intern

@@ -1,9 +1,11 @@
-{% comment %} One archive thumbnail. Pass the strip as include.s {% endcomment %}
+{% comment %} One archive card. Pass the strip as include.s {% endcomment %}
 {% assign s = include.s %}
 <a class="card" href="{{ s.url | relative_url }}"
    data-characters="{{ s.characters | join: ' ' }}"
-   data-arc="{{ s.arc | default: 'standalone' | slugify }}">
-  <img src="{{ s.thumb | relative_url }}" alt="{{ s.alt | escape }}" width="540" height="675" loading="lazy">
-  <span class="card-title">{{ s.title }}</span>
+   data-kind="{% if s.arc and s.arc != '' %}arc{% elsif s.extra %}extra{% else %}standalone{% endif %}"
+   data-date="{{ s.date | date: '%s' }}">
+  <img src="{{ s.thumb | relative_url }}" alt="{{ s.title | escape }}, the whole strip" width="540" height="675" loading="lazy">
   <span class="card-meta">{% if s.number and s.number != "" %}#{{ s.number }}{% else %}Extra{% endif %} · {{ s.date | date: "%-d %b %Y" }}</span>
+  <span class="card-title">{{ s.title }}</span>
+  {% if s.tagline and s.tagline != "" %}<span class="card-tag">{{ s.tagline }}</span>{% endif %}
 </a>

@@ -4,20 +4,60 @@ title: FluffPivot Consulting
 ---
 {% assign all = site.strips | concat: site.extras | sort: "date" %}
 {% assign latest = all | last %}
+{% assign first_s = all | first %}
 
+<section class="banner">
+  <div class="wrap">
+    <p>An AI transformation consultancy that transforms nothing. Except the cat's job title.</p>
+  </div>
+</section>
+
+<main class="wrap strip-page">
 {% if latest %}
-<article class="strip">
-  <header class="strip-head">
-    <p class="kicker">Latest</p>
-    <h1><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
+  <article class="strip">
+    <p class="kicker">Fresh off the printer · {% if latest.number and latest.number != "" %}#{{ latest.number }}{% else %}Extra{% endif %} · {{ latest.date | date: "%a %-d %b %Y" }}</p>
+    <h1 class="strip-title"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
     {% if latest.arc and latest.arc != "" %}<p class="arc-line">{{ latest.arc }}, part {{ latest.part }}</p>{% endif %}
     {% if latest.tagline and latest.tagline != "" %}<p class="tagline">{{ latest.tagline }}</p>{% endif %}
-  </header>
-  {% include strip-art.html s=latest %}
-  {% include joke-box.html s=latest %}
-  <p class="meta">{% if latest.number and latest.number != "" %}#{{ latest.number }}{% else %}Extra{% endif %} · {{ latest.date | date: "%a %-d %b %Y" }} · <a href="{{ '/archive/' | relative_url }}">All strips</a></p>
-</article>
+
+    {% include strip-art.html s=latest %}
+    {% include joke-box.html s=latest %}
+
+    <div class="actions">
+      {% include copy-button.html %}
+    </div>
+
+    <nav class="strip-nav" aria-label="Strips">
+      {% if all.size > 1 %}<a class="btn-outline" href="{{ first_s.url | relative_url }}">Start at the beginning</a>{% endif %}
+      <a class="btn" href="{{ '/archive/' | relative_url }}">Archive: all strips ›</a>
+    </nav>
+
+    <div class="follow">
+      <p>New strips appear here when they are released.</p>
+      <a href="{{ site.instagram }}">Follow on Instagram</a>
+    </div>
+  </article>
 {% else %}
-<p class="empty">New strips appear here when they are released.</p>
+  <section class="empty-home">
+    <h1 class="strip-title">Fresh off the printer</h1>
+    <p class="tagline">New strips appear here when they are released.</p>
+    <nav class="strip-nav" aria-label="Start here">
+      <a class="btn" href="{{ '/characters/' | relative_url }}">Meet the talent</a>
+      <a class="btn-outline" href="{{ site.instagram }}">Follow on Instagram</a>
+    </nav>
+  </section>
 {% endif %}
 
+  <section class="talent-row">
+    <h2>Meet the talent</h2>
+    <div class="faces">
+      {% for c in site.data.characters %}
+      <a href="{{ '/characters/' | relative_url }}#{{ c.slug }}">
+        <img src="{{ '/assets/img/' | append: c.img | relative_url }}" alt="" width="110" height="110" loading="lazy">
+        {{ c.name }}
+      </a>
+      {% endfor %}
+    </div>
+    <a class="more" href="{{ '/characters/' | relative_url }}">Everyone ›</a>
+  </section>
+</main>

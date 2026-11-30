@@ -1,11 +1,6 @@
-{% comment %}
-  Footer below a strip: number, date, quote attribution, sources, fixed footer line. Extras show "Extra" instead of a number.
-{% endcomment %}
+{% comment %} Footer below a strip: number, date, quote attribution, sources, fixed small print. {% endcomment %}
 <footer class="strip-footer">
-  <p class="meta">
-    {% if page.number and page.number != "" %}#{{ page.number }}{% else %}Extra{% endif %}
-    · {{ page.date | date: "%a %-d %b %Y" }}
-  </p>
+  <p class="meta">{% if page.number and page.number != "" %}#{{ page.number }}{% else %}Extra{% endif %} · {{ page.date | date: "%a %-d %b %Y" }}</p>
 
   {% if page.quote_id and page.quote_id != "" %}
     {% assign q = site.data.quotes | where: "id", page.quote_id | first %}

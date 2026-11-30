@@ -3,6 +3,13 @@ layout: default
 title: Not found
 permalink: /404.html
 ---
-<h1>This page is out of scope.</h1>
-<p>The page you wanted is not here. We have scheduled a meeting to find it.</p>
-<p><a href="{{ '/' | relative_url }}">Back to the latest strip</a> · <a href="{{ '/archive/' | relative_url }}">Archive</a></p>
+<main class="wrap notfound">
+  <img src="{{ '/assets/img/moxie.webp' | relative_url }}" alt="Moxie, a violet cat." width="220" height="220">
+  <p class="big404">404</p>
+  <h1>This page is out of scope.</h1>
+  <p class="lead">The page you wanted is not here. We have scheduled a meeting to find it.</p>
+  <nav class="strip-nav">
+    <a class="btn" href="{{ '/' | relative_url }}">Back to the latest strip</a>
+    <a class="btn-outline" href="{{ '/archive/' | relative_url }}">Archive</a>
+  </nav>
+</main>

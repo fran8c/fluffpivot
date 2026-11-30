@@ -1,36 +1,22 @@
 ---
 layout: default
 ---
-{% comment %}
-  One strip page: title, arc line, tagline, image, "The joke, plainly" box, footer.
-  Works for numbered strips (_strips) and unnumbered extras (_extras).
-{% endcomment %}
-<article class="strip">
-  <header class="strip-head">
-    <h1>{{ page.title }}</h1>
-    {% if page.arc and page.arc != "" %}
-      <p class="arc-line">{{ page.arc }}, part {{ page.part }}</p>
-    {% endif %}
+<main class="wrap strip-page">
+  <article class="strip">
+    <p class="kicker">{% if page.number and page.number != "" %}#{{ page.number }}{% else %}Extra{% endif %} · {{ page.date | date: "%a %-d %b %Y" }}</p>
+    <h1 class="strip-title">{{ page.title }}</h1>
+    {% if page.arc and page.arc != "" %}<p class="arc-line">{{ page.arc }}, part {{ page.part }}</p>{% endif %}
     {% if page.tagline and page.tagline != "" %}<p class="tagline">{{ page.tagline }}</p>{% endif %}
-  </header>
 
-  {% include strip-art.html s=page %}
+    {% include strip-art.html s=page %}
+    {% include joke-box.html s=page %}
 
-  {% include joke-box.html s=page %}
+    <div class="actions">
+      {% include copy-button.html %}
+    </div>
 
-  {% include strip-footer.html %}
+    {% include strip-nav.html %}
 
-  {% assign all = site.strips | concat: site.extras | sort: "date" %}
-  {% for item in all %}
-    {% if item.url == page.url %}
-      {% assign i = forloop.index0 %}
-      {% assign prev_i = i | minus: 1 %}
-      {% assign next_i = i | plus: 1 %}
-      <nav class="strip-nav">
-        {% if i > 0 %}<a href="{{ all[prev_i].url | relative_url }}">← {{ all[prev_i].title }}</a>{% else %}<span></span>{% endif %}
-        <a href="{{ '/archive/' | relative_url }}">Archive</a>
-        {% if all[next_i] %}<a href="{{ all[next_i].url | relative_url }}">{{ all[next_i].title }} →</a>{% else %}<span></span>{% endif %}
-      </nav>
-    {% endif %}
-  {% endfor %}
-</article>
+    {% include strip-footer.html %}
+  </article>
+</main>

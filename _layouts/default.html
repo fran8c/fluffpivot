@@ -3,29 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ page.tagline | default: site.description | strip_newlines | escape }}">
+  {% assign page_title = site.title %}
+  {% if page.title and page.title != site.title %}{% assign page_title = page.title | append: " · " | append: site.title %}{% endif %}
+  {% assign page_desc = page.tagline | default: site.description | strip_newlines %}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_desc | escape }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% assign og_img = page.thumb %}
+  {% if og_img == nil and page.url == "/" %}{% assign all_og = site.strips | concat: site.extras | sort: "date" %}{% assign og_img = all_og.last.thumb %}{% endif %}
+  {% if og_img %}
+  <meta property="og:image" content="{{ og_img | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 </head>
-<body>
+<body class="{% if page.collection == 'strips' or page.collection == 'extras' %}has-bar{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav>
-      <a href="{{ '/archive/' | relative_url }}">Archive</a>
-      <a href="{{ '/quotes/' | relative_url }}">Quotes</a>
-      <a href="{{ '/about/' | relative_url }}">About</a>
-    </nav>
+    <div class="wrap header-row">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="40" height="29">
+        <span>{{ site.title }}</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a>
+        <a href="{{ '/characters/' | relative_url }}"{% if page.url == '/characters/' %} aria-current="page"{% endif %}>Characters</a>
+        <a href="{{ '/quotes/' | relative_url }}"{% if page.url == '/quotes/' %} aria-current="page"{% endif %}>Quotes</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+        <a class="ig" href="{{ site.instagram }}" aria-label="FluffPivot on Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>
+          <span class="ig-text">Instagram</span>
+        </a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    {{ content }}
-  </main>
+  <div id="main"></div>
+  {{ content }}
 
   <footer class="site-footer">
-    <p>{{ site.credit }}</p>
-    <p class="small">{{ site.rights }}</p>
-    <p class="small"><a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+    <p>{{ site.rights }}</p>
+    <p class="small"><a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ site.instagram }}">Instagram</a></p>
   </footer>
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
 </body>
 </html>

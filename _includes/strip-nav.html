@@ -1,0 +1,29 @@
+{% assign all = site.strips | concat: site.extras | sort: "date" %}
+{% assign total = all.size %}
+{% assign idx = -1 %}
+{% for item in all %}{% if item.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign first_s = all | first %}
+{% assign last_s = all | last %}
+{% assign prev_s = "" %}
+{% if idx > 0 %}{% assign pi = idx | minus: 1 %}{% assign prev_s = all[pi] %}{% endif %}
+{% assign next_s = "" %}
+{% assign ni = idx | plus: 1 %}
+{% if ni < total %}{% assign next_s = all[ni] %}{% endif %}
+
+<nav class="strip-nav" aria-label="Strips">
+  {% if total > 1 %}
+    {% if prev_s != "" %}<a class="btn-outline" href="{{ first_s.url | relative_url }}">« First</a>{% else %}<span class="btn-outline is-off">« First</span>{% endif %}
+    {% if prev_s != "" %}<a class="btn-outline" href="{{ prev_s.url | relative_url }}">‹ Previous</a>{% else %}<span class="btn-outline is-off">‹ Previous</span>{% endif %}
+    <a class="btn" href="{{ '/archive/' | relative_url }}">Archive</a>
+    {% if next_s != "" %}<a class="btn-outline" href="{{ next_s.url | relative_url }}">Next ›</a>{% else %}<span class="btn-outline is-off">Next ›</span>{% endif %}
+    {% if next_s != "" %}<a class="btn-outline" href="{{ last_s.url | relative_url }}">Latest »</a>{% else %}<span class="btn-outline is-off">Latest »</span>{% endif %}
+  {% else %}
+    <a class="btn" href="{{ '/archive/' | relative_url }}">Archive: all strips ›</a>
+  {% endif %}
+</nav>
+
+<div class="stickybar only-phone" aria-label="Strips">
+  {% if prev_s != "" %}<a href="{{ prev_s.url | relative_url }}" rel="prev">‹ Prev</a>{% else %}<span class="is-off">‹ Prev</span>{% endif %}
+  <a href="{{ '/archive/' | relative_url }}">Archive</a>
+  {% if next_s != "" %}<a href="{{ next_s.url | relative_url }}" rel="next">Next ›</a>{% else %}<span class="is-off">Next ›</span>{% endif %}
+</div>
