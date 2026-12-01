@@ -5,33 +5,33 @@ permalink: /archive/
 ---
 {% assign all = site.strips | concat: site.extras | sort: "date" | reverse %}
 <main class="wrap">
-  <h1 class="page-title">Archive</h1>
-  <p class="section-sub">Every strip released so far, newest first.</p>
+ <h1 class="page-title">Archive</h1>
+ <p class="section-sub">Every strip released so far, newest first.</p>
 
-  <p class="filter-label">Who is in it</p>
-  <div class="chips" data-group="who">
-    <button type="button" class="chip" data-value="" aria-pressed="true">All</button>
-    {% for c in site.data.characters %}<button type="button" class="chip" data-value="{{ c.slug }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
-  </div>
+ <p class="filter-label">Who is in it</p>
+ <div class="chips" data-group="who">
+ <button type="button" class="chip" data-value="" aria-pressed="true">All</button>
+ {% for c in site.data.characters %}<button type="button" class="chip" data-value="{{ c.slug }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
+ </div>
 
-  <p class="filter-label">Story</p>
-  <div class="chips" data-group="kind">
-    <button type="button" class="chip" data-value="" aria-pressed="true">All</button>
-    <button type="button" class="chip" data-value="standalone" aria-pressed="false">Standalone</button>
-    <button type="button" class="chip" data-value="extra" aria-pressed="false">Extras</button>
-    <button type="button" class="chip" data-value="arc" aria-pressed="false">Story arcs</button>
-  </div>
+ <p class="filter-label">Story</p>
+ <div class="chips" data-group="kind">
+ <button type="button" class="chip" data-value="" aria-pressed="true">All</button>
+ <button type="button" class="chip" data-value="standalone" aria-pressed="false">Standalone</button>
+ <button type="button" class="chip" data-value="extra" aria-pressed="false">Extras</button>
+ <button type="button" class="chip" data-value="arc" aria-pressed="false">Story arcs</button>
+ </div>
 
-  <div class="archive-bar">
-    <p id="count">{{ all.size }} strip{% if all.size != 1 %}s{% endif %}</p>
-    <div class="sort" role="group" aria-label="Sort order">
-      <button type="button" id="sort-new" aria-pressed="true">Newest first</button>
-      <button type="button" id="sort-old" aria-pressed="false">Oldest first</button>
-    </div>
-  </div>
+ <div class="archive-bar">
+ <p id="count">{{ all.size }} strip{% if all.size != 1 %}s{% endif %}</p>
+ <div class="sort" role="group" aria-label="Sort order">
+ <button type="button" id="sort-new" aria-pressed="true">Newest first</button>
+ <button type="button" id="sort-old" aria-pressed="false">Oldest first</button>
+ </div>
+ </div>
 
-  <div class="grid" id="grid">
-    {% for s in all %}{% include strip-card.html s=s %}{% endfor %}
-  </div>
-  <p class="empty" id="none"{% if all.size > 0 %} hidden{% endif %}>{% if all.size == 0 %}New strips appear here when they are released.{% else %}No strips match.{% endif %}</p>
+ <div class="grid" id="grid">
+ {% for s in all %}{% include strip-card.html s=s %}{% endfor %}
+ </div>
+ <p class="empty" id="none"{% if all.size > 0 %} hidden{% endif %}>{% if all.size == 0 %}New strips Tuesday, Friday and Sunday, 12pm. Biscuit takes the other days off. And those ones. They appear here first.{% else %}No strips match.{% endif %}</p>
 </main>

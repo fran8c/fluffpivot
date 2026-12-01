@@ -1,0 +1,81 @@
+---
+layout: default
+title: About
+permalink: /about/
+---
+<style>
+.about-block{padding-top:44px}
+.about-copy{max-width:760px;font-size:18px}
+.about-copy + .about-copy{margin-top:14px}
+</style>
+<section class="hero">
+ <div class="wrap">
+ <p class="pill">New: our roadmap now has a roadmap</p>
+ <h1>Unlocking tomorrow's transformation, today. Possibly by Q3.</h1>
+ <p class="hero-sub">Bold strategy. Beautiful decks. Outcomes available on request.</p>
+ <div class="hero-buttons">
+ <a class="btn" href="{{ '/' | relative_url }}">Latest deliverable</a>
+ <a class="btn-ghost" href="#talent">Meet the talent</a>
+ </div>
+ <div class="stats">
+ <div><strong>4</strong><span>humans</span></div>
+ <div><strong>1</strong><span>office cat (title pending)</span></div>
+ <div><strong>Many</strong><span>decks</span></div>
+ <div><strong>Pending</strong><span>results</span></div>
+ </div>
+ <div class="values">
+ <span class="values-label">Our values</span>
+ <span>Unlock</span><span>Align</span><span>Pivot</span><span>Repeat</span>
+ </div>
+ </div>
+</section>
+
+<section class="seen-in" aria-label="As seen in">
+ <div class="wrap">
+ <p class="seen-label">As seen in (we assume)</p>
+ <div class="outlets">
+ <div>The Quarterly Pivot</div>
+ <div>Buzzword Monthly</div>
+ <div>The Roadmap Review</div>
+ <div>Slide Digest</div>
+ </div>
+ <p class="fineprint">All outlets are fictional. Any coverage is aspirational.</p>
+ </div>
+</section>
+
+<main class="wrap">
+ <section class="about-block">
+ <h2 class="section-title">Who we are</h2>
+ <p class="about-copy">FluffPivot Consulting is a boutique, AI-first, human-centred, future-ready transformation partner headquartered in one-north, Singapore. Founded by visionary CEO Pip after a moment of clarity he describes only as “the unlock”, FluffPivot helps organisations of every size reimagine what they could be doing, and then holds a workshop about it. Our people work from a light-filled open-plan studio with four desks, a glass meeting room, three beanbags nobody uses and a printer the cat has claimed.</p>
+ </section>
+
+ <section class="about-block" id="talent">
+ <h2 class="section-title">Our talent</h2>
+ <p class="section-sub">Four people, one cat. Possibly two. The cat is winning.</p>
+ <div class="people">
+ {% for c in site.data.characters %}
+ <article class="person" id="{{ c.slug }}">
+ <div class="person-photo">
+ <img src="{{ '/assets/img/' | append: c.img | relative_url }}" alt="{{ c.alt | escape }}" width="400" height="400" loading="lazy">
+ <span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1D6FD1"></circle><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ c.badge }}</span>
+ </div>
+ <div class="person-body">
+ <h3>{{ c.name }}</h3>
+ <p class="role">{{ c.role }}</p>
+ <p class="blurb">{{ c.blurb }}</p>
+ <div class="kpi"><span>{{ c.kpi }}</span><strong>{{ c.kpi_value }}</strong></div>
+ <a class="person-link" href="{{ '/archive/?who=' | append: c.slug | relative_url }}">{{ c.link }} ›</a>
+ </div>
+ </article>
+ {% endfor %}
+ </div>
+ </section>
+
+ <section class="about-block">
+ <h2 class="section-title">About the comic</h2>
+ <p class="about-copy">Nico, a junior employee at a Singapore “AI transformation” consultancy that sells workshops, roadmaps and grant decks instead of actual work, survives endless pivots with Biscuit, the office cat, and Moxie, a cat only Nico can hear.</p>
+ <p class="about-copy">Real quotes are listed, with their sources, in the <a href="{{ '/quotes/' | relative_url }}">Quote Index</a>.</p>
+ <p class="fineprint wide">FluffPivot Consulting, its staff and its clients are fictional. Any resemblance to a real company or person is deeply uncomfortable for everyone.</p>
+ <p class="about-copy">Comics by FC</p>
+ </section>
+</main>
