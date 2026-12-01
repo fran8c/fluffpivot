@@ -33,5 +33,5 @@ permalink: /archive/
  <div class="grid" id="grid">
  {% for s in all %}{% include strip-card.html s=s %}{% endfor %}
  </div>
- <p class="empty" id="none"{% if all.size > 0 %} hidden{% endif %}>{% if all.size == 0 %}New strips Tuesday, Friday and Sunday, 12pm. Biscuit takes the other days off. And those ones. They appear here first.{% else %}No strips match.{% endif %}</p>
+ <p class="empty" id="none"{% if all.size > 0 %} hidden{% endif %}>{% if all.size == 0 %}New strips Tuesday, Friday and Sunday, 12pm. Biscuit takes the other days off.{% else %}No strips match.{% endif %}</p>
 </main>
