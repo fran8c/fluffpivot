@@ -1,12 +1,17 @@
-{% comment %} Footer below a strip: number, date, quote attribution, sources, fixed small print. {% endcomment %}
+{% comment %} Footer below a strip: number, date, quote attribution(s), sources, fixed small print.
+  quote_id holds one id ("Q001") or several, separated by commas ("Q002,Q003"), shown in that order. {% endcomment %}
 <footer class="strip-footer">
   <p class="meta">{% if page.number and page.number != "" %}#{{ page.number }}{% else %}Extra{% endif %} · {{ page.date | date: "%a %-d %b %Y" }}</p>
 
   {% if page.quote_id and page.quote_id != "" %}
-    {% assign q = site.data.quotes | where: "id", page.quote_id | first %}
-    {% if q %}
+    {% assign qids = page.quote_id | split: "," %}
+    {% for qraw in qids %}
+      {% assign qid = qraw | strip %}
+      {% assign q = site.data.quotes | where: "id", qid | first %}
+      {% if q %}
       <p class="quote-credit">Quote: {{ q.author }}, <em>{{ q.work }}</em> ({{ q.year }}){% if q.translator and q.translator != "" %}, tr. {{ q.translator }}{% endif %}. <a href="{{ '/quotes/' | relative_url }}#{{ q.id }}">Full attribution</a></p>
-    {% endif %}
+      {% endif %}
+    {% endfor %}
   {% endif %}
 
   {% for s in page.sources %}
