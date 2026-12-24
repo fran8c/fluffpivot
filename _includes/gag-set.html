@@ -1,0 +1,64 @@
+{% comment %} Several single-panel gags on one page, each in its own card.
+  s: the strip; it needs a gags: list (title, line, image, alt).
+  home: true on the home page: shows only the first card, plus a button to the full page. {% endcomment %}
+{% assign s = include.s %}
+{% assign gag_page = s.url | relative_url %}
+<style>
+html{scroll-behavior:smooth}
+.strip>.kicker,.strip>.strip-title,.strip>.tagline,.strip>.actions,.strip>.strip-footer{width:640px;max-width:100%;margin-left:auto;margin-right:auto}
+.gag-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:640px;max-width:100%;margin:0 auto 40px}
+.gag-menu a{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line3);border-radius:12px;background:#fff;color:var(--navy);font-size:14px;font-weight:600;line-height:1.25;text-decoration:none}
+.gag-menu a:hover{border-color:var(--coral);color:var(--coral-dark)}
+.gag-menu img{flex:none;width:48px;height:60px;border-radius:6px;object-fit:cover}
+.gag-set{display:flex;flex-direction:column;gap:72px;margin:0 0 48px}
+.gag{width:640px;max-width:100%;margin:0 auto;background:#fff;border:1px solid var(--line3);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(22,33,58,.12);scroll-margin-top:20px}
+.gag-count{margin:0;padding:20px 24px 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gag-title{margin:4px 0 0;padding:0 24px 16px;font-family:var(--head);font-weight:700;font-size:30px;line-height:1.15}
+.gag .panel{width:100%;height:auto;border:0}
+.gag-foot{padding:18px 24px 22px;background:var(--box)}
+.gag-line{margin:0 0 14px;font-size:18px;line-height:1.5}
+.gag-more{text-align:center;margin:-16px 0 40px}
+.lightbox{align-items:flex-start}
+.lightbox img{margin:auto}
+@media (max-width:699px){
+  .gag-menu{gap:8px;margin-bottom:28px}
+  .gag-menu a{flex-direction:column;justify-content:flex-start;text-align:center;font-size:13px}
+  .gag-set{gap:48px;margin-bottom:32px}
+  .gag-count{padding:16px 16px 0}
+  .gag-title{padding:0 16px 14px;font-size:25px}
+  .gag-foot{padding:14px 16px 18px}
+  .gag-line{font-size:16px}
+  .gag-more{margin:0 0 28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<nav class="gag-menu" aria-label="Comics in this set">
+  {% for g in s.gags %}<a href="{% if include.home %}{{ gag_page }}{% endif %}#{{ g.title | slugify }}"><img src="{{ g.image | relative_url }}" alt="" width="48" height="60"><span>{{ g.title }}</span></a>{% endfor %}
+</nav>
+<div class="gag-set" data-zoom>
+  {% for g in s.gags %}
+  {% if include.home and forloop.index > 1 %}{% break %}{% endif %}
+  <section class="gag" id="{{ g.title | slugify }}">
+    <p class="gag-count">{{ forloop.index }} of {{ s.gags.size }}</p>
+    <h2 class="gag-title">{{ g.title }}</h2>
+    <img class="panel" src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" title="Click to enlarge" tabindex="0" role="button" width="1080" height="1350">
+    <div class="gag-foot">
+      <p class="gag-line">{{ g.line }}</p>
+      <button type="button" class="btn-copy" data-gag-link="{{ s.url | absolute_url }}#{{ g.title | slugify }}" aria-label="Copy link to {{ g.title | escape }}">Copy link</button>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% if include.home %}<p class="gag-more"><a class="btn" href="{{ gag_page }}">See all {{ s.gags.size }} comics ›</a></p>{% endif %}
+<script>
+document.querySelectorAll('[data-gag-link]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    function say(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy link'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.gagLink).then(function () { say('Copied'); }, function () { say('Could not copy'); });
+    else say('Could not copy');
+  });
+});
+document.querySelectorAll('.gag .panel').forEach(function (i) {
+  i.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); i.click(); } });
+});
+</script>

@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<main class="wrap strip-page">
+  <article class="strip">
+    <p class="kicker">{% if page.number and page.number != "" %}#{{ page.number }}{% else %}Extra{% endif %} · {{ page.date | date: "%a %-d %b %Y" }}</p>
+    <h1 class="strip-title">{{ page.title }}</h1>
+    {% if page.arc and page.arc != "" %}<p class="arc-line">{{ page.arc }}, part {{ page.part }}</p>{% endif %}
+    {% if page.tagline and page.tagline != "" %}<p class="tagline">{{ page.tagline }}</p>{% endif %}
+
+    {% include gag-set.html s=page %}
+    {% include joke-box.html s=page %}
+
+    <div class="actions">
+      {% include copy-button.html %}
+    </div>
+
+    {% include strip-nav.html %}
+
+    {% include strip-footer.html %}
+  </article>
+</main>

@@ -20,7 +20,7 @@ title: FluffPivot Consulting
  {% if latest.arc and latest.arc != "" %}<p class="arc-line">{{ latest.arc }}, part {{ latest.part }}</p>{% endif %}
  {% if latest.tagline and latest.tagline != "" %}<p class="tagline">{{ latest.tagline }}</p>{% endif %}
 
- {% include strip-art.html s=latest %}
+ {% if latest.gags %}{% include gag-set.html s=latest home=true %}{% else %}{% include strip-art.html s=latest %}{% endif %}
  {% include joke-box.html s=latest %}
 
  <div class="actions">
