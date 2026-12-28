@@ -1,0 +1,13 @@
+# Quote log (public). Feeds the Quote Index.
+
+- id: Q001
+  text: "He that can have Patience, can have what he will."
+  author: "Benjamin Franklin"
+  work: "Poor Richard's Almanack"
+  year: 1736
+  translator: ""
+  edition: ""
+  note: "From the June page of Poor Richard's Almanack for 1736. The strip uses modern capitalisation: \"He that can have patience can have what he will.\""
+  verified_source: "The Papers of Benjamin Franklin, Founders Online (US National Archives)"
+  verified_link: "https://founders.archives.gov/documents/Franklin/01-02-02-0019"
+  used_in: ["0010"]
